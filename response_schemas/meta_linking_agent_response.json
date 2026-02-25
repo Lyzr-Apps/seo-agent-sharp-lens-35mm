@@ -1,0 +1,43 @@
+{
+  "agent_name": "Meta & Linking Agent",
+  "agent_id": "699f3cb37bc083b7c8698351",
+  "description": "Generates optimized meta titles and descriptions following SEO best practices, and analyzes internal linking structure to suggest improvements",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "page_url": "string",
+    "meta_titles": [
+      {
+        "title": "string",
+        "character_count": "number",
+        "primary_keyword": "string",
+        "notes": "string"
+      }
+    ],
+    "meta_descriptions": [
+      {
+        "description": "string",
+        "character_count": "number",
+        "includes_cta": "boolean",
+        "notes": "string"
+      }
+    ],
+    "current_meta_analysis": {
+      "current_title": "string",
+      "current_description": "string",
+      "title_issues": "string",
+      "description_issues": "string"
+    },
+    "internal_links": [
+      {
+        "direction": "string",
+        "source_page": "string",
+        "target_page": "string",
+        "suggested_anchor_text": "string",
+        "reason": "string"
+      }
+    ],
+    "summary": "string"
+  }
+}

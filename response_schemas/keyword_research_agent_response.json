@@ -1,0 +1,31 @@
+{
+  "agent_name": "Keyword Research Agent",
+  "agent_id": "699f3cb3adf5e5d124afc067",
+  "description": "Identifies keyword gaps, high-opportunity search terms, competitor keyword overlap, and search volume trends for the target page's topic",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "page_url": "string",
+    "primary_topic": "string",
+    "keyword_opportunities": [
+      {
+        "keyword": "string",
+        "search_volume": "string",
+        "difficulty": "number",
+        "opportunity_score": "string",
+        "current_usage": "string",
+        "search_intent": "string",
+        "recommendation": "string"
+      }
+    ],
+    "competitor_keywords": [
+      {
+        "keyword": "string",
+        "competitor_url": "string",
+        "gap_type": "string"
+      }
+    ],
+    "summary": "string"
+  }
+}

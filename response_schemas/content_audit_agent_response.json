@@ -1,0 +1,34 @@
+{
+  "agent_name": "Content Audit Agent",
+  "agent_id": "699f3cb2fed3e17529b6313d",
+  "description": "Analyzes on-page SEO factors including heading structure, content quality, keyword density, image alt tags, and page load indicators for the target URL",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "page_url": "string",
+    "overall_content_score": "number",
+    "issues": [
+      {
+        "category": "string",
+        "issue": "string",
+        "severity": "string",
+        "current_state": "string",
+        "recommendation": "string"
+      }
+    ],
+    "heading_structure": {
+      "has_h1": "boolean",
+      "h1_count": "number",
+      "hierarchy_valid": "boolean",
+      "details": "string"
+    },
+    "content_quality": {
+      "word_count": "number",
+      "readability_score": "string",
+      "thin_content": "boolean",
+      "details": "string"
+    },
+    "summary": "string"
+  }
+}

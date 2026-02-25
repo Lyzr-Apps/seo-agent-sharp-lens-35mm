@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "content_audit_agent": {
+      "id": "699f3cb2fed3e17529b6313d",
+      "name": "Content Audit Agent"
+    },
+    "keyword_research_agent": {
+      "id": "699f3cb3adf5e5d124afc067",
+      "name": "Keyword Research Agent"
+    },
+    "meta_linking_agent": {
+      "id": "699f3cb37bc083b7c8698351",
+      "name": "Meta & Linking Agent"
+    },
+    "seo_audit_coordinator": {
+      "id": "699f3cdf491a682589955a64",
+      "name": "SEO Audit Coordinator"
+    },
+    "recommendation_refiner": {
+      "id": "699f3ce0f13aaac966413e12",
+      "name": "Recommendation Refiner Agent"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Page/Sitemap URL", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "SEO Audit Coordinator", "nodeCategory": "agent"},
+      {"id": "content_audit_agent", "type": "Agent", "label": "Content Audit Agent", "nodeCategory": "agent"},
+      {"id": "keyword_research_agent", "type": "Agent", "label": "Keyword Research Agent", "nodeCategory": "agent"},
+      {"id": "meta_linking_agent", "type": "Agent", "label": "Meta & Linking Agent", "nodeCategory": "agent"},
+      {"id": "refiner_agent", "type": "Agent", "label": "Recommendation Refiner Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "SEO Audit Report", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "content_audit_agent"},
+      {"source": "manager_agent", "target": "keyword_research_agent"},
+      {"source": "manager_agent", "target": "meta_linking_agent"},
+      {"source": "content_audit_agent", "target": "output_node"},
+      {"source": "keyword_research_agent", "target": "output_node"},
+      {"source": "meta_linking_agent", "target": "output_node"},
+      {"source": "input_node", "target": "refiner_agent"}
+    ]
+  },
+  "agents": {
+    "content_audit_agent": {
+      "id": "699f3cb2fed3e17529b6313d",
+      "name": "Content Audit Agent",
+      "description": "Analyzes on-page SEO factors including heading structure, content quality, keyword density, image alt tags, and page load indicators for the target URL",
+      "role": "SEO Content Analyst specializing in on-page technical and content quality assessment",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "type": "sub-agent",
+      "parent": "manager_agent"
+    },
+    "keyword_research_agent": {
+      "id": "699f3cb3adf5e5d124afc067",
+      "name": "Keyword Research Agent",
+      "description": "Identifies keyword gaps, high-opportunity search terms, competitor keyword overlap, and search volume trends for the target page's topic",
+      "role": "SEO Keyword Research Specialist with expertise in search intent analysis and competitive keyword intelligence",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "type": "sub-agent",
+      "parent": "manager_agent"
+    },
+    "meta_linking_agent": {
+      "id": "699f3cb37bc083b7c8698351",
+      "name": "Meta & Linking Agent",
+      "description": "Generates optimized meta titles and descriptions following SEO best practices, and analyzes internal linking structure to suggest improvements",
+      "role": "SEO Meta Content Strategist and Internal Link Architect",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "type": "sub-agent",
+      "parent": "manager_agent"
+    },
+    "seo_audit_coordinator": {
+      "id": "699f3cdf491a682589955a64",
+      "name": "SEO Audit Coordinator",
+      "description": "Coordinates sub-agents to perform a comprehensive SEO audit, routes the target URL to each specialist, and aggregates all findings into a structured page-by-page report",
+      "role": "Senior SEO Audit Manager who orchestrates comprehensive website audits by coordinating specialist agents",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "type": "manager",
+      "managed_agents": [
+        "699f3cb2fed3e17529b6313d",
+        "699f3cb3adf5e5d124afc067",
+        "699f3cb37bc083b7c8698351"
+      ]
+    },
+    "recommendation_refiner": {
+      "id": "699f3ce0f13aaac966413e12",
+      "name": "Recommendation Refiner Agent",
+      "description": "Allows user to refine, regenerate, or request alternative versions of any specific recommendation from the audit report through conversational interaction",
+      "role": "SEO Content Optimization Specialist focused on iterative refinement of SEO recommendations through conversational interaction",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "type": "independent"
+    }
+  }
+}

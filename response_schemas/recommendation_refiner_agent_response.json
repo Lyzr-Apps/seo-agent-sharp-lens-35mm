@@ -1,0 +1,32 @@
+{
+  "agent_name": "Recommendation Refiner Agent",
+  "agent_id": "699f3ce0f13aaac966413e12",
+  "description": "Allows user to refine, regenerate, or request alternative versions of any specific recommendation from the audit report through conversational interaction",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "refined_recommendations": [
+      {
+        "type": "string",
+        "content": "string",
+        "character_count": "number",
+        "rationale": "string"
+      }
+    ],
+    "explanation": "string",
+    "additional_suggestions": "string"
+  },
+  "example_response": {
+    "refined_recommendations": [
+      {
+        "type": "sample string",
+        "content": "sample string",
+        "character_count": 0,
+        "rationale": "sample string"
+      }
+    ],
+    "explanation": "sample string",
+    "additional_suggestions": "sample string"
+  }
+}
